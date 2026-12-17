@@ -1,3 +1,4 @@
+import CopyLinkButton from "../common/CopyLinkButton";
 import ExternalLink from "../common/ExternalLink";
 import RoundedImage from "../common/RoundedImage";
 import TripTags from "./TripTags";
@@ -11,6 +12,7 @@ import { truncateText } from "../../utils/truncateText";
   [SRP] TripCard ทำหน้าที่ "จัดวาง layout ของการ์ด และเลือกข้อมูลส่งให้ส่วนย่อย"
         ส่วนย่อยแต่ละชิ้นแยกไปเป็น component ของตัวเอง:
           - ลิงก์เปิด Tab ใหม่   → common/ExternalLink.jsx
+          - ปุ่ม Copy ลิงก์      → common/CopyLinkButton.jsx
           - รูปขอบมน            → common/RoundedImage.jsx
           - หมวดหมู่            → trip/TripTags.jsx
           - รูปเล็ก             → trip/TripPhotos.jsx
@@ -19,7 +21,7 @@ import { truncateText } from "../../utils/truncateText";
   prop "trip" คือ object 1 ตัวจาก Response ของ Server (ดู src/services/tripService.js):
   {
     title, eid,
-    url,          ← Requirement 3 (อ่านต่อ) และ 4 (ลิงก์ที่ชื่อ)
+    url,          ← Requirement 3 (อ่านต่อ), 4 (ลิงก์ที่ชื่อ) และ Optional 2 (ปุ่ม Copy ลิงก์)
     description,  ← Requirement 2 (ไม่เกิน 100 ตัวอักษร)
     photos,       ← Requirement 2 (รูปใหญ่ = photos[0], รูปเล็ก = photos[1..3])
     tags          ← Requirement 5
@@ -51,7 +53,7 @@ function TripCard({ trip, onTagClick }) {
         className="h-60 w-full shrink-0 md:w-80"
       />
 
-      <div className="flex min-w-0 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         {/* [Requirement 4] ชื่อสถานที่เป็นลิงก์ → เปิด url ใน Tab ใหม่ */}
         <ExternalLink href={url} className="text-xl font-bold">
           {title}
@@ -70,8 +72,13 @@ function TripCard({ trip, onTagClick }) {
         {/* [Requirement 5] หมวดหมู่ + [Optional 1] คลิกเพื่อค้นหา */}
         <TripTags tags={tags} onTagClick={onTagClick} />
 
-        {/* [Requirement 2] รูปเล็ก 3 รูป */}
-        <TripPhotos photos={smallPhotos} alt={title} />
+        {/* แถวล่าง: รูปเล็กชิดซ้าย / ปุ่ม Copy ลิงก์ชิดขวาล่าง ตาม UI */}
+        <div className="mt-4 flex items-end justify-between gap-4">
+          {/* [Requirement 2] รูปเล็ก 3 รูป */}
+          <TripPhotos photos={smallPhotos} alt={title} />
+          {/* [Optional 2] ปุ่มสีฟ้า กดแล้ว Copy url ลง Clipboard */}
+          <CopyLinkButton url={url} />
+        </div>
       </div>
     </article>
   );

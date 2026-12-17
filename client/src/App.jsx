@@ -13,9 +13,10 @@ import { appendKeyword } from "./utils/appendKeyword";
   ├─ config/api.js           ค่าตั้งค่า Server (URL)
   ├─ services/tripService.js คุยกับ Server (fetch ข้อมูล)
   ├─ hooks/useTrips.js       ดูแล state ของรายการ trips
-  ├─ utils/                  ฟังก์ชันช่วยทั่วไป ไม่ผูกกับ UI (truncateText, appendKeyword)
+  ├─ utils/                  ฟังก์ชันช่วยทั่วไป ไม่ผูกกับ UI (truncateText, appendKeyword, copyToClipboard)
   └─ components/
-     ├─ common/              ใช้ซ้ำได้ทั้งเว็บ ไม่ผูกกับเรื่องใด (ExternalLink, RoundedImage)
+     ├─ common/              ใช้ซ้ำได้ทั้งเว็บ ไม่ผูกกับเรื่องใด (ExternalLink, RoundedImage, CopyLinkButton)
+     ├─ icons/               ไอคอน SVG (LinkIcon)
      ├─ search/              เรื่องการค้นหา (SearchBar)
      └─ trip/                เรื่องสถานที่ท่องเที่ยว (TripList, TripCard, TripTags, TripPhotos)
 
