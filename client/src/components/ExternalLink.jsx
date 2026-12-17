@@ -1,0 +1,20 @@
+/*
+  ExternalLink — ลิงก์ที่เปิดใน Tab ใหม่ของ Browser
+
+  ใช้ที่: src/components/TripCard.jsx
+    - ชื่อสถานที่ท่องเที่ยว (Requirement 4)
+    - ปุ่ม "อ่านต่อ" (Requirement 3)
+  ทั้งสองที่ต้องเปิดลิงก์ url ใน Tab ใหม่เหมือนกัน → รวมไว้ที่เดียว ไม่ต้องเขียน target/rel ซ้ำ (DRY)
+
+  target="_blank"           : เปิดใน Tab ใหม่
+  rel="noopener noreferrer" : กันไม่ให้หน้าเว็บปลายทางเข้าถึงหน้าเว็บเราผ่าน window.opener (ความปลอดภัย)
+*/
+function ExternalLink({ href, className, children }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+    </a>
+  );
+}
+
+export default ExternalLink;
