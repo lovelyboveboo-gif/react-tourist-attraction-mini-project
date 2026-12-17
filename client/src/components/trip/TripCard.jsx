@@ -7,7 +7,7 @@ import { truncateText } from "../../utils/truncateText";
 /*
   components/trip/TripCard.jsx — การ์ดสถานที่ท่องเที่ยว 1 รายการ
 
-  ใช้ที่: src/components/trip/TripList.jsx → trips.map((trip) => <TripCard trip={trip} />)
+  ใช้ที่: src/components/trip/TripList.jsx → <TripCard trip={trip} onTagClick={onTagClick} />
   [SRP] TripCard ทำหน้าที่ "จัดวาง layout ของการ์ด และเลือกข้อมูลส่งให้ส่วนย่อย"
         ส่วนย่อยแต่ละชิ้นแยกไปเป็น component ของตัวเอง:
           - ลิงก์เปิด Tab ใหม่   → common/ExternalLink.jsx
@@ -24,13 +24,16 @@ import { truncateText } from "../../utils/truncateText";
     photos,       ← Requirement 2 (รูปใหญ่ = photos[0], รูปเล็ก = photos[1..3])
     tags          ← Requirement 5
   }
+
+  prop "onTagClick" มาจาก App.jsx (ผ่าน TripList) — TripCard ไม่ได้ใช้เอง แค่ส่งต่อให้ TripTags
+  (Optional Requirement 1: คลิกหมวดหมู่ → ต่อคำในช่องค้นหา)
 */
 
 // ค่าคงที่ตั้งชื่อให้สื่อความหมาย แทนการเขียนเลข 100 / 3 ลงไปตรง ๆ (Magic number)
 const MAX_DESCRIPTION_LENGTH = 100;
 const SMALL_PHOTO_COUNT = 3;
 
-function TripCard({ trip }) {
+function TripCard({ trip, onTagClick }) {
   const { title, url, description, photos, tags } = trip;
 
   // รูปใหญ่ = ค่าแรกของ array photos (index 0)
@@ -64,8 +67,8 @@ function TripCard({ trip }) {
           อ่านต่อ
         </ExternalLink>
 
-        {/* [Requirement 5] หมวดหมู่ */}
-        <TripTags tags={tags} />
+        {/* [Requirement 5] หมวดหมู่ + [Optional 1] คลิกเพื่อค้นหา */}
+        <TripTags tags={tags} onTagClick={onTagClick} />
 
         {/* [Requirement 2] รูปเล็ก 3 รูป */}
         <TripPhotos photos={smallPhotos} alt={title} />
