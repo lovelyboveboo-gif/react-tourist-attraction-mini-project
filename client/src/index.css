@@ -1,0 +1,6 @@
+/*
+  [Tailwind setup ขั้นที่ 2/2] import Tailwind เข้ามาในไฟล์ CSS หลัก
+  ไฟล์นี้ถูก import ใน src/main.jsx (import './index.css') → ทุก component ใช้ class ของ Tailwind ได้
+  (ขั้นที่ 1/2 อยู่ที่ vite.config.js → plugin tailwindcss())
+*/
+@import "tailwindcss";
