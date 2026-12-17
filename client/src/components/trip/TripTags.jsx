@@ -1,8 +1,9 @@
 /*
-  TripTags — แสดงหมวดหมู่ของสถานที่ท่องเที่ยว (Requirement 5)
+  components/trip/TripTags.jsx — แสดงหมวดหมู่ของสถานที่ท่องเที่ยว (Requirement 5)
 
-  ใช้ที่: src/components/TripCard.jsx → <TripTags tags={tags} />
-  tags มาจาก Property "tags" ใน Response ของ Server (ดู src/hooks/useTrips.js)
+  ใช้ที่: src/components/trip/TripCard.jsx → <TripTags tags={tags} />
+  tags มาจาก Property "tags" ใน Response ของ Server (ดู src/services/tripService.js)
+  [SRP] หน้าที่เดียว: จัดรูปแบบการแสดงหมวดหมู่
 
   รูปแบบตาม UI: "หมวด tag1 tag2 และ tag3"
   → tag ตัวสุดท้าย (ถ้ามีมากกว่า 1 ตัว) มีคำว่า "และ" นำหน้า
