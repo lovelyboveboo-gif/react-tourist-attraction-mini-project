@@ -2,6 +2,7 @@ import { useState } from "react";
 import SearchBar from "./components/search/SearchBar";
 import TripList from "./components/trip/TripList";
 import { useTrips } from "./hooks/useTrips";
+import { appendKeyword } from "./utils/appendKeyword";
 
 /*
   App.jsx — หน้าหลัก ประกอบส่วนต่าง ๆ เข้าด้วยกัน
@@ -12,7 +13,7 @@ import { useTrips } from "./hooks/useTrips";
   ├─ config/api.js           ค่าตั้งค่า Server (URL)
   ├─ services/tripService.js คุยกับ Server (fetch ข้อมูล)
   ├─ hooks/useTrips.js       ดูแล state ของรายการ trips
-  ├─ utils/truncateText.js   ฟังก์ชันช่วยทั่วไป (ไม่ผูกกับ UI)
+  ├─ utils/                  ฟังก์ชันช่วยทั่วไป ไม่ผูกกับ UI (truncateText, appendKeyword)
   └─ components/
      ├─ common/              ใช้ซ้ำได้ทั้งเว็บ ไม่ผูกกับเรื่องใด (ExternalLink, RoundedImage)
      ├─ search/              เรื่องการค้นหา (SearchBar)
@@ -26,6 +27,11 @@ import { useTrips } from "./hooks/useTrips";
 
   ตอนเปิดเว็บครั้งแรก keyword = "" → ได้ข้อมูลทั้งหมด (Requirement 1)
 
+  ── คลิกหมวดหมู่เพื่อค้นหา (Optional Requirement 1) ─────────────────────────
+  TripTags (คลิก) → TripCard → TripList → handleTagClick (ด้านล่าง)
+  → appendKeyword ต่อคำแบบไม่ซ้ำ (utils/appendKeyword.js) → setKeyword
+  → กลับเข้า ① อีกรอบ: ช่อง Input แสดงคำใหม่ และ useTrips ค้นหาใหม่
+
   [SRP] App ไม่ได้ fetch เอง และไม่ได้วาดการ์ดเอง — แค่ถือ state แล้วส่งต่อ
   [Loose Coupling] SearchBar กับ TripList ไม่รู้จักกัน คุยกันผ่าน App ด้วย props เท่านั้น
 */
@@ -34,6 +40,12 @@ function App() {
   const [keyword, setKeyword] = useState("");
   // ②③ ขอข้อมูลจาก Server ทุกครั้งที่ keyword เปลี่ยน
   const trips = useTrips(keyword);
+
+  // [Optional 1] คลิกหมวดหมู่ → เอาคำไปต่อท้ายคำค้นหาเดิม (ถ้ามีอยู่แล้วจะไม่ซ้ำ)
+  // ใช้ setKeyword แบบส่งฟังก์ชัน เพื่อให้ได้ค่า keyword ล่าสุดเสมอ
+  const handleTagClick = (tag) => {
+    setKeyword((currentKeyword) => appendKeyword(currentKeyword, tag));
+  };
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-16">
@@ -44,7 +56,7 @@ function App() {
       <SearchBar keyword={keyword} onKeywordChange={setKeyword} />
 
       {/* ④ */}
-      <TripList trips={trips} />
+      <TripList trips={trips} onTagClick={handleTagClick} />
     </main>
   );
 }
